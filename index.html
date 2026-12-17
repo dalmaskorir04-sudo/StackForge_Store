@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StackForge — Plug & Play Web Tools, Templates & Calculators</title>
+    
+  
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #10b981;
+      --glow: rgba(59, 130, 246, 0.25);
+    }
+    body.light {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --card: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --accent: #059669;
+      --glow: rgba(37, 99, 235, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; padding: 20px 16px 64px; transition: background 0.25s, color 0.25s; }
+    .container { max-width: 880px; margin: 0 auto; }
+
+    /* Navbar */
+    .nav { display: flex; justify-content: space-between; align-items: center; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; display: flex; align-items: center; gap: 9px; }
+    .brand-icon { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg, #3b82f6, #10b981); display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 13px; font-weight: 900; }
+    .theme-btn { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    /* Hero */
+    .hero { text-align: center; padding: 40px 0 32px; }
+    .pill { display: inline-block; background: rgba(16, 185, 129, 0.12); color: var(--accent); border: 1px solid rgba(16, 185, 129, 0.35); font-size: 11.5px; font-weight: 700; padding: 5px 13px; border-radius: 999px; margin-bottom: 14px; letter-spacing: 0.5px; }
+    .hero h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; letter-spacing: -0.7px; line-height: 1.18; margin-bottom: 14px; }
+    .hero h1 span { background: linear-gradient(90deg, #60a5fa, #34d399); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 600px; margin: 0 auto 22px; }
+    .trust-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .trust-bar span { display: flex; align-items: center; gap: 5px; }
+
+    /* Showcase Card */
+    .showcase { display: grid; grid-template-columns: 1fr; gap: 26px; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 24px; box-shadow: 0 22px 50px var(--glow); margin-top: 12px; }
+    @media (min-width: 740px) { .showcase { grid-template-columns: 1.15fr 0.85fr; padding: 32px; } }
+
+    /* Live Interactive Demo */
+    .demo-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+    .demo-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .demo-header span { font-size: 11.5px; font-weight: 800; text-transform: uppercase; color: var(--accent); letter-spacing: 0.6px; }
+    .field { margin-bottom: 16px; }
+    .field-top { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 6px; color: var(--muted); }
+    .field-top strong { color: var(--text); font-size: 15px; }
+    input[type="range"] { width: 100%; accent-color: var(--primary); cursor: pointer; }
+
+    .result-panel { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px; text-align: center; margin-top: 18px; }
+    .result-panel small { color: var(--muted); font-size: 11.5px; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px; }
+    .monthly-val { font-size: 34px; font-weight: 800; color: var(--accent); margin: 4px 0; }
+    .breakdown { display: flex; justify-content: space-around; font-size: 12px; color: var(--muted); margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+    /* Offer Column */
+    .pitch { display: flex; flex-direction: column; justify-content: space-between; }
+    .pitch h2 { font-size: 23px; font-weight: 800; margin-bottom: 8px; }
+    .pitch .desc { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+    .features { list-style: none; margin-bottom: 24px; }
+    .features li { font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 9px; }
+    .check { color: var(--accent); font-weight: 900; }
+
+    .btn-primary { display: block; width: 100%; background: linear-gradient(135deg, #3b82f6, #2563eb); color: #fff; text-align: center; text-decoration: none; font-weight: 700; font-size: 15.5px; padding: 15px 18px; border-radius: 12px; box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35); transition: transform 0.15s; }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .guarantee { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+    /* Custom Agency Banner */
+    .custom-banner { margin-top: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; }
+    .custom-banner h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
+    .custom-banner p { font-size: 13.5px; color: var(--muted); max-width: 520px; }
+    .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 11px 18px; border-radius: 10px; text-decoration: none; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
+
+    .footer { margin-top: 44px; text-align: center; font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="nav">
+      <div class="brand"><span class="brand-icon">S</span> StackForge</div>
+      <button type="button" class="theme-btn" onclick="document.body.classList.toggle('light')">☀ / 🌙 Theme</button>
+    </nav>
+
+    <header class="hero">
+      <div class="pill">INSTANT DIGITAL DELIVERY • COMMERCIAL LICENSE</div>
+      <h1>High-Converting <span>Web Tools & Templates</span> Ready to Ship</h1>
+      <p>Skip weeks of front-end coding. Drop lightweight, zero-dependency HTML/CSS/JS widgets into any website in under 2 minutes.</p>
+      <div class="trust-bar">
+        <span>⚡ &lt;15ms Load Speed</span>
+        <span>📱 100% Mobile Responsive</span>
+        <span>🎨 One-Line Color Customization</span>
+      </div>
+    </header>
+
+    <main class="showcase">
+      <section class="demo-box">
+        <div class="demo-header">
+          <span>● Interactive Live Preview</span>
+          <small style="color:var(--muted);">Drag sliders to test</small>
+        </div>
+
+        <div class="field">
+          <div class="field-top"><span>Home Price</span><strong id="priceOut">$350,000</strong></div>
+          <input type="range" id="price" min="50000" max="1500000" step="5000" value="350000" oninput="calc()" />
+        </div>
+
+        <div class="field">
+          <div class="field-top"><span>Down Payment (20%)</span><strong id="downOut">$70,000</strong></div>
+          <input type="range" id="down" min="0" max="500000" step="2500" value="70000" oninput="calc()" />
+        </div>
+
+        <div class="field">
+          <div class="field-top"><span>Interest Rate (APR)</span><strong id="rateOut">6.5%</strong></div>
+          <input type="range" id="rate" min="1" max="15" step="0.1" value="6.5" oninput="calc()" />
+        </div>
+
+        <div class="field">
+          <div class="field-top"><span>Loan Term</span><strong id="termOut">30 Years</strong></div>
+          <input type="range" id="term" min="5" max="30" step="5" value="30" oninput="calc()" />
+        </div>
+
+        <div class="result-panel">
+          <small>Estimated Monthly Payment</small>
+          <div class="monthly-val" id="monthlyOut">$1,770</div>
+          <div class="breakdown">
+            <span>Loan: <strong id="loanOut" style="color:var(--text);">$280,000</strong></span>
+            <span>Total Interest: <strong id="interestOut" style="color:var(--text);">$357,125</strong></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="pitch">
+        <div>
+          <h2>Mortgage & Loan Calculator Pro</h2>
+          <p class="desc">Clean, zero-dependency HTML5 + Vanilla JS widget. Works seamlessly on WordPress, Webflow, Shopify, and custom sites.</p>
+          <ul class="features">
+            <li><span class="check">✓</span> Built-In Light & Dark Mode Toggle</li>
+            <li><span class="check">✓</span> Zero External Frameworks or Bloat</li>
+            <li><span class="check">✓</span> Easy CSS Variables for Client Branding</li>
+            <li><span class="check">✓</span> Unlimited Commercial Client Usage</li>
+            <li><span class="check">✓</span> Clean, Commented Single-File Code</li>
+          </ul>
+        </div>
+
+        <div>
+                              <a href="#" id="buyBtn" class="gumroad-button btn-primary">Download Full Source Code — $19</a>
+          
+          
+          <p class="guarantee">Instant download • Secure checkout powered by Gumroad</p>
+        </div>
+      </section>
+    </main>
+
+    <section class="custom-banner">
+      <div>
+        <h3>Need a Custom Calculator or Web Tool Built for Your Brand?</h3>
+        <p>We build custom ROI, solar, loan, and pricing calculators matched to your exact brand colors and formulas in 48 hours.</p>
+      </div>
+      <a href="https://gumroad.com" class="gumroad-button btn-outline">Request Custom Build →</a>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 StackForge Digital Studio • All Rights Reserved</p>
+    </footer>
+  </div>
+
+  <script>
+    function calc() {
+      const price = Number(document.getElementById("price").value);
+      const down = Math.min(Number(document.getElementById("down").value), price);
+      const rate = Number(document.getElementById("rate").value);
+      const years = Number(document.getElementById("term").value);
+
+      const principal = price - down;
+      const monthlyRate = rate / 100 / 12;
+      const n = years * 12;
+
+      const monthly = monthlyRate === 0
+        ? principal / n
+        : (principal * monthlyRate * Math.pow(1 + monthlyRate, n)) / (Math.pow(1 + monthlyRate, n) - 1);
+
+      const totalInterest = Math.max(0, (monthly * n) - principal);
+
+      document.getElementById("priceOut").textContent = "$" + price.toLocaleString();
+      document.getElementById("downOut").textContent = "$" + down.toLocaleString();
+      document.getElementById("rateOut").textContent = rate.toFixed(1) + "%";
+      document.getElementById("termOut").textContent = years + " Years";
+      document.getElementById("monthlyOut").textContent = "$" + Math.round(monthly).toLocaleString();
+      document.getElementById("loanOut").textContent = "$" + principal.toLocaleString();
+      document.getElementById("interestOut").textContent = "$" + Math.round(totalInterest).toLocaleString();
+    }
+    calc();
+            const productLink = ["https://", "dalmaskorir", ".", "gumroad", ".com/l/osjjkh"].join("");
+    
+    document.getElementById("buyBtn").href = productLink;
+    document.querySelector(".btn-outline").href = productLink;
+    
+  </script>
+</body>
+</html>
