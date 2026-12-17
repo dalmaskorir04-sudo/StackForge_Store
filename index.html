@@ -85,7 +85,16 @@
     .custom-banner h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
     .custom-banner p { font-size: 13.5px; color: var(--muted); max-width: 520px; }
     .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 11px 18px; border-radius: 10px; text-decoration: none; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
-
+        /* Product #2 Vault Preview */
+    .showcase + .showcase { margin-top: 26px; }
+    .new-badge { display: inline-block; background: rgba(59, 130, 246, 0.15); color: #60a5fa; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px; letter-spacing: 0.4px; }
+    .v-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .v-tab { background: var(--bg); color: var(--muted); border: 1px solid var(--border); padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .v-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .v-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 13px; color: var(--text); white-space: pre-wrap; min-height: 150px; margin-bottom: 12px; }
+    .v-copy { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 8px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .v-copy.copied { background: var(--accent); color: #fff; border-color: var(--accent); }
+    
     .footer { margin-top: 44px; text-align: center; font-size: 13px; color: var(--muted); }
   </style>
 </head>
@@ -165,7 +174,43 @@
         </div>
       </section>
     </main>
+    <section class="showcase">
+      <div class="demo-box">
+        <div>
+          <div class="demo-header">
+            <span>● Interactive Vault Sample</span>
+            <small style="color:var(--muted);">3 of 200 items</small>
+          </div>
+          <div class="v-tabs">
+            <button type="button" class="v-tab active" onclick="setVaultSample(0, this)">Cold Email</button>
+            <button type="button" class="v-tab" onclick="setVaultSample(1, this)">Upwork Bid</button>
+            <button type="button" class="v-tab" onclick="setVaultSample(2, this)">Price Objection</button>
+          </div>
+          <div class="v-box" id="vaultSampleBox"></div>
+        </div>
+        <button type="button" class="v-copy" id="vaultCopyBtn" onclick="copyVaultSample()">Copy Sample Script</button>
+      </div>
 
+      <div class="pitch">
+        <div>
+          <span class="new-badge">NEW RELEASE • 200 ASSETS</span>
+          <h2>The AI Client &amp; Sales Growth Vault</h2>
+          <p class="desc">Interactive, searchable HTML vault packed with 150+ AI sales prompts &amp; 50 plug-and-play cold email scripts for freelancers &amp; agencies.</p>
+          <ul class="features">
+            <li><span class="check">&#10003;</span> Searchable Vault + 1-Click Copy Buttons</li>
+            <li><span class="check">&#10003;</span> 150+ Prompts: Leads, Proposals &amp; Closing</li>
+            <li><span class="check">&#10003;</span> 50 Proven B2B &amp; Local Cold Email Scripts</li>
+            <li><span class="check">&#10003;</span> Works Offline on Phone &amp; Desktop</li>
+            <li><span class="check">&#10003;</span> Commercial License &amp; Lifetime Updates</li>
+          </ul>
+        </div>
+        <div>
+          <a href="#" id="buyBtn2" class="gumroad-button btn-primary">Get Full 200-Item Vault — $19</a>
+          <p class="guarantee">Instant HTML download • Secure checkout via Gumroad</p>
+        </div>
+      </div>
+             
+    </section>
     <section class="custom-banner">
       <div>
         <h3>Need a Custom Calculator or Web Tool Built for Your Brand?</h3>
@@ -209,7 +254,32 @@
     
     document.getElementById("buyBtn").href = productLink;
     document.querySelector(".btn-outline").href = productLink;
-    
+        const VAULT_SAMPLES = [
+      "Subject: Built a quick mockup for {{Company}}\n\nHi {{FirstName}},\n\nI mocked up a working interactive calculator matched to {{Company}}'s brand colors so you can see how it looks on mobile.\n\nZero strings attached—can I drop the preview link here?\n\nBest,\n{{YourName}}",
+      "PROMPT #31 — Pattern-Interrupt Upwork Hook:\nWrite 5 opening sentences for an Upwork proposal for this job post: [PASTE JOB POST]. Do NOT start with 'Hi, I am...' Start immediately with a specific insight or solution to their core problem.",
+      "PROMPT #91 — 'Your Price Is Too High' Reframe:\nA prospect says my $[PRICE] quote for [SERVICE] is too expensive. Give me 3 calm, consultative responses that shift the focus from cost to ROI and the cost of inaction."
+    ];
+    let currentSample = 0;
+
+    function setVaultSample(idx, btn) {
+      currentSample = idx;
+      document.getElementById("vaultSampleBox").textContent = VAULT_SAMPLES[idx];
+      document.querySelectorAll(".v-tab").forEach(t => t.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
+    setVaultSample(0);
+
+    function copyVaultSample() {
+      const btn = document.getElementById("vaultCopyBtn");
+      navigator.clipboard.writeText(VAULT_SAMPLES[currentSample]).then(() => {
+        btn.textContent = "Copied!";
+        btn.classList.add("copied");
+        setTimeout(() => { btn.textContent = "Copy Sample Script"; btn.classList.remove("copied"); }, 1500);
+      });
+    }
+
+    const productLink2 = ["https://", "dalmaskorir", ".", "gumroad", ".com/l/vqnild"].join("");
+    document.getElementById("buyBtn2").href = productLink2;
   </script>
 </body>
 </html>
