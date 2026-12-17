@@ -85,33 +85,16 @@
     .custom-banner h3 { font-size: 17px; font-weight: 800; margin-bottom: 4px; }
     .custom-banner p { font-size: 13.5px; color: var(--muted); max-width: 520px; }
     .btn-outline { background: var(--card); color: var(--text); border: 1px solid var(--border); padding: 11px 18px; border-radius: 10px; text-decoration: none; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
-    const VAULT_SAMPLES = [
-      "Subject: Built a quick mockup for {{Company}}\n\nHi {{FirstName}},\n\nI mocked up a working interactive calculator matched to {{Company}}'s brand colors so you can see how it looks on mobile.\n\nZero strings attached—can I drop the preview link here?\n\nBest,\n{{YourName}}",
-      "PROMPT #31 — Pattern-Interrupt Upwork Hook:\nWrite 5 opening sentences for an Upwork proposal for this job post: [PASTE JOB POST]. Do NOT start with 'Hi, I am...' Start immediately with a specific insight or solution to their core problem.",
-      "PROMPT #91 — 'Your Price Is Too High' Reframe:\nA prospect says my $[PRICE] quote for [SERVICE] is too expensive. Give me 3 calm, consultative responses that shift the focus from cost to ROI and the cost of inaction."
-    ];
-    let currentSample = 0;
-
-    function setVaultSample(idx, btn) {
-      currentSample = idx;
-      document.getElementById("vaultSampleBox").textContent = VAULT_SAMPLES[idx];
-      document.querySelectorAll(".v-tab").forEach(t => t.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-    }
-    setVaultSample(0);
-
-    function copyVaultSample() {
-      const btn = document.getElementById("vaultCopyBtn");
-      navigator.clipboard.writeText(VAULT_SAMPLES[currentSample]).then(() => {
-        btn.textContent = "Copied!";
-        btn.classList.add("copied");
-        setTimeout(() => { btn.textContent = "Copy Sample Script"; btn.classList.remove("copied"); }, 1500);
-      });
-    }
-
-    const productLink2 = ["https://", "dalmaskorir", ".", "gumroad", ".com/l/vqnild"].join("");
-    document.getElementById("buyBtn2").href = productLin
-    k2;
+        /* Product #2 Vault Preview */
+    .showcase + .showcase { margin-top: 26px; }
+    .new-badge { display: inline-block; background: rgba(59, 130, 246, 0.15); color: #60a5fa; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 6px; margin-bottom: 8px; letter-spacing: 0.4px; }
+    .v-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .v-tab { background: var(--bg); color: var(--muted); border: 1px solid var(--border); padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .v-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .v-box { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 13px; color: var(--text); white-space: pre-wrap; min-height: 150px; margin-bottom: 12px; }
+    .v-copy { background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 8px 13px; border-radius: 8px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .v-copy.copied { background: var(--accent); color: #fff; border-color: var(--accent); }
+    
     .footer { margin-top: 44px; text-align: center; font-size: 13px; color: var(--muted); }
   </style>
 </head>
