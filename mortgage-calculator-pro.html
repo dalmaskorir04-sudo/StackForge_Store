@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mortgage & Loan Calculator Pro — StackForge</title>
+  <style>
+    /* =================================================================
+       CUSTOMIZE BRAND COLORS HERE (Edit hex codes to match any website)
+       ================================================================= */
+    :root {
+      --mc-bg: #ffffff;
+      --mc-surface: #f8fafc;
+      --mc-border: #e2e8f0;
+      --mc-text: #0f172a;
+      --mc-muted: #64748b;
+      --mc-accent: #2563eb;
+      --mc-highlight: #10b981;
+      --mc-radius: 16px;
+      --mc-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Optional Dark Mode: Add class="dark" to .mc-widget */
+    .mc-widget.dark {
+      --mc-bg: #111827;
+      --mc-surface: #1e293b;
+      --mc-border: #334155;
+      --mc-text: #f8fafc;
+      --mc-muted: #94a3b8;
+    }
+
+    .mc-widget {
+      max-width: 540px;
+      margin: 20px auto;
+      background: var(--mc-bg);
+      color: var(--mc-text);
+      border: 1px solid var(--mc-border);
+      border-radius: var(--mc-radius);
+      padding: 24px;
+      font-family: var(--mc-font);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+    }
+    .mc-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .mc-header h3 { margin: 0; font-size: 19px; font-weight: 700; }
+    .mc-theme-btn { background: var(--mc-surface); color: var(--mc-text); border: 1px solid var(--mc-border); padding: 6px 10px; border-radius: 8px; font-size: 12px; cursor: pointer; font-weight: 600; }
+    .mc-group { margin-bottom: 18px; }
+    .mc-label { display: flex; justify-content: space-between; font-size: 14px; color: var(--mc-muted); margin-bottom: 6px; }
+    .mc-label strong { color: var(--mc-text); font-size: 15px; }
+    .mc-slider { width: 100%; accent-color: var(--mc-accent); cursor: pointer; }
+    .mc-summary { background: var(--mc-surface); border: 1px solid var(--mc-border); border-radius: 12px; padding: 18px; text-align: center; margin-top: 20px; }
+    .mc-summary small { text-transform: uppercase; font-size: 11px; letter-spacing: 0.6px; color: var(--mc-muted); font-weight: 700; }
+    .mc-monthly { font-size: 34px; font-weight: 800; color: var(--mc-highlight); margin: 4px 0 12px; }
+    .mc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-top: 1px solid var(--mc-border); padding-top: 12px; font-size: 13px; color: var(--mc-muted); }
+    .mc-grid strong { display: block; color: var(--mc-text); font-size: 15px; margin-top: 2px; }
+  </style>
+</head>
+<body>
+
+  <!-- EMBEDDABLE CALCULATOR WIDGET START -->
+  <div class="mc-widget" id="mcWidget">
+    <div class="mc-header">
+      <h3>Mortgage & Loan Estimator</h3>
+      <button type="button" class="mc-theme-btn" onclick="document.getElementById('mcWidget').classList.toggle('dark')">Toggle Theme</button>
+    </div>
+
+    <div class="mc-group">
+      <div class="mc-label"><span>Property / Loan Amount</span><strong id="mcPriceLabel">$350,000</strong></div>
+      <input type="range" class="mc-slider" id="mcPrice" min="25000" max="2000000" step="5000" value="350000" oninput="updateMortgageCalc()" />
+    </div>
+
+    <div class="mc-group">
+      <div class="mc-label"><span>Down Payment</span><strong id="mcDownLabel">$70,000 (20%)</strong></div>
+      <input type="range" class="mc-slider" id="mcDown" min="0" max="600000" step="2500" value="70000" oninput="updateMortgageCalc()" />
+    </div>
+
+    <div class="mc-group">
+      <div class="mc-label"><span>Annual Interest Rate (APR)</span><strong id="mcRateLabel">6.5%</strong></div>
+      <input type="range" class="mc-slider" id="mcRate" min="1" max="18" step="0.1" value="6.5" oninput="updateMortgageCalc()" />
+    </div>
+
+    <div class="mc-group">
+      <div class="mc-label"><span>Repayment Period</span><strong id="mcTermLabel">30 Years</strong></div>
+      <input type="range" class="mc-slider" id="mcTerm" min="5" max="30" step="5" value="30" oninput="updateMortgageCalc()" />
+    </div>
+
+    <div class="mc-summary">
+      <small>Estimated Monthly Payment</small>
+      <div class="monthly-val" id="mcMonthlyOut">$1,770</div>
+      <div class="mc-grid">
+        <div>Principal Financed<strong id="mcPrincipalOut">$280,000</strong></div>
+        <div>Total Interest Paid<strong id="mcInterestOut">$357,125</strong></div>
+      </div>
+    </div>
+  </div>
+  <!-- EMBEDDABLE CALCULATOR WIDGET END -->
+
+  <script>
+    function updateMortgageCalc() {
+      const price = Number(document.getElementById("mcPrice").value);
+      const down = Math.min(Number(document.getElementById("mcDown").value), price);
+      const rate = Number(document.getElementById("mcRate").value);
+      const years = Number(document.getElementById("mcTerm").value);
+
+      const principal = price - down;
+      const monthlyRate = rate / 100 / 12;
+      const months = years * 12;
+      const downPct = price > 0 ? Math.round((down / price) * 100) : 0;
+
+      const monthly = monthlyRate === 0
+        ? principal / months
+        : (principal * monthlyRate * Math.pow(1 + monthlyRate, months)) / (Math.pow(1 + monthlyRate, months) - 1);
+
+      const totalInterest = Math.max(0, (monthly * months) - principal);
+
+      document.getElementById("mcPriceLabel").textContent = "$" + price.toLocaleString();
+      document.getElementById("mcDownLabel").textContent = "$" + down.toLocaleString() + " (" + downPct + "%)";
+      document.getElementById("mcRateLabel").textContent = rate.toFixed(1) + "%";
+      document.getElementById("mcTermLabel").textContent = years + " Years";
+      document.getElementById("mcMonthlyOut").textContent = "$" + Math.round(monthly).toLocaleString();
+      document.getElementById("mcPrincipalOut").textContent = "$" + principal.toLocaleString();
+      document.getElementById("mcInterestOut").textContent = "$" + Math.round(totalInterest).toLocaleString();
+    }
+    updateMortgageCalc();
+  </script>
+</body>
+  </html>
